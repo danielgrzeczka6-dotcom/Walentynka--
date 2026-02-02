@@ -1,143 +1,74 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>💖 Walentynka</title>
-<style>
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: linear-gradient(135deg, #ffd1dc, #ffe6f0);
-    font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-}
-.container {
-    background: rgba(255,255,255,0.95);
-    width: 90%;
-    max-width: 380px;
-    padding: 30px 20px;
-    border-radius: 25px;
-    text-align: center;
-    animation: fadeIn 0.8s ease;
-}
-h1 { color: #d6336c; font-size: 26px; }
-.subtitle { font-size: 16px; margin:10px 0 25px; color:#555; }
-button {
-    width: 100%;
-    font-size: 22px;
-    padding: 16px;
-    margin: 10px 0;
-    border-radius: 40px;
-    border: none;
-    cursor: pointer;
-    transition: transform 0.3s ease;
-}
-#yes { background:#ff5c8a; color:white; }
-#no { background:#ddd; position: relative; }
-.heart-container { display: none; }
-.heart {
-    width: 260px; height: 260px; margin: 20px auto;
-    background-image: url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6");
-    background-size: cover; background-position: center;
-    clip-path: polygon(50% 15%,61% 5%,75% 5%,90% 20%,90% 40%,50% 90%,10% 40%,10% 20%,25% 5%,39% 5%);
-    animation: pop 1s ease infinite alternate;
-}
-.floating-heart {
-    position: absolute;
-    bottom: -20px;
-    font-size: 20px;
-    animation: floatUp 5s linear infinite;
-}
-@keyframes floatUp {
-    0% { transform: translateY(0); opacity:1; }
-    100% { transform: translateY(-110vh); opacity:0; }
-}
-@keyframes fadeIn { from {opacity:0; transform:scale(0.9);} to{opacity:1; transform:scale(1);} }
-@keyframes pop { from{transform:scale(1);} to{transform:scale(1.05);} }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walentynka dla Natalii 💖</title>
+    <style>
+        body {
+            background-color: #ffb6c1; /* jasny róż */
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        h1 {
+            color: #fff;
+            text-shadow: 2px 2px #ff69b4;
+        }
+
+        button {
+            font-size: 24px;
+            padding: 15px 30px;
+            margin: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+
+        #yesBtn {
+            background-color: #ff69b4;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #fff;
+            color: #ff69b4;
+        }
+
+        #yesBtn.enlarge {
+            transform: scale(1.5);
+        }
+    </style>
 </head>
 <body>
+    <h1>Natalko, zostaniesz moją Walentynką? 💖</h1>
+    <button id="yesBtn">Tak 😍</button>
+    <button id="noBtn">Nie 😢</button>
 
-<audio id="music" loop>
-    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_7f1b8c7c48.mp3" type="audio/mpeg">
-</audio>
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
 
-<div class="container" id="questionBox">
-    <h1 id="questionText"></h1>
-    <div class="subtitle">Nie ma takiej innej opcji 😌</div>
-    <button id="yes">TAK 💖</button>
-    <button id="no">NIE 🙈</button>
-</div>
+        noBtn.addEventListener('mouseover', () => {
+            // przycisk "Nie" ucieka w losowe miejsce
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
 
-<div class="container heart-container" id="heartBox">
-    <h1 id="loveText"></h1>
-    <div class="heart"></div>
-</div>
+        noBtn.addEventListener('click', () => {
+            // przycisk "Tak" powiększa się po kliknięciu "Nie"
+            yesBtn.classList.add('enlarge');
+        });
 
-<script>
-// Dynamiczne imię
-const name = "Natalia";
-
-// Pobieranie elementów
-const questionText = document.getElementById("questionText");
-const loveText = document.getElementById("loveText");
-const yesBtn = document.getElementById("yes");
-const noBtn = document.getElementById("no");
-const questionBox = document.getElementById("questionBox");
-const heartBox = document.getElementById("heartBox");
-const music = document.getElementById("music");
-
-// Ustaw teksty
-questionText.innerText = ${name}, czy zostaniesz moją walentynką? 💕;
-loveText.innerText = Kocham cię ${name} ❤️;
-
-// Skala przycisku TAK
-let scale = 1;
-let musicStarted = false;
-
-// Funkcja odtwarzania muzyki
-function startMusic() {
-    if (!musicStarted) { music.play(); musicStarted = true; }
-}
-
-// Wibracja (iOS)
-function vibrate() { if (navigator.vibrate) navigator.vibrate(80); }
-
-// Kliknięcie NIE
-noBtn.addEventListener("click", () => {
-    startMusic(); vibrate();
-    scale += 0.3;
-    yesBtn.style.transform = scale(${scale});
-    const x = Math.random()*200-100;
-    const y = Math.random()*200-100;
-    noBtn.style.transform = translate(${x}px,${y}px);
-});
-
-// Kliknięcie TAK
-yesBtn.addEventListener("click", () => {
-    startMusic(); vibrate();
-    questionBox.style.display = "none";
-    heartBox.style.display = "block";
-    startHearts();
-});
-
-// Latające serduszka
-function startHearts() {
-    setInterval(() => {
-        const heart = document.createElement("div");
-        heart.className = "floating-heart";
-        heart.innerText = "💖";
-        heart.style.left = Math.random()*100+"vw";
-        heart.style.animationDuration = (Math.random()*3+3)+"s";
-        document.body.appendChild(heart);
-        setTimeout(()=>heart.remove(),6000);
-    }, 300);
-}
-</script>
-
+        yesBtn.addEventListener('click', () => {
+            alert("Wiedziałem! ❤️ Cieszę się, że zostajesz moją Walentynką!");
+        });
+    </script>
 </body>
 </html>
